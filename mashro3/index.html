@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00a86b">
+<title>مصاريف المشروع</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--green:#00a86b;--green-d:#008a57;--green-l:#e7f7f0;--ink:#0f1f1a;--muted:#6b7d76;--line:#e7ecea;--bg:#f4f7f5;--red:#b3261e;--amber:#b26a00}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+    height:100dvh;overflow:hidden;touch-action:manipulation;-webkit-text-size-adjust:100%}
+  #app{max-width:560px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:8px 12px 0}
+  header{display:flex;align-items:center;gap:9px;padding:4px 2px 9px;flex:0 0 auto}
+  header .mark{width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+  header h1{font-size:17px;margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header .sp{flex:1 1 auto}
+  header button{height:32px;border-radius:10px;border:1.5px solid #cfe9dd;background:#fff;color:var(--green-d);font-family:inherit;font-size:12px;font-weight:800;padding:0 10px}
+  .scroll{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:92px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px}
+  .row{display:flex;align-items:center;gap:10px}
+  .grow{flex:1 1 auto;min-width:0}
+  .nm{font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mt{font-size:11.5px;font-weight:800;color:var(--muted);margin-top:4px}
+  .money{font-size:14px;font-weight:800;color:var(--green-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .del{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#8b9a94;font-size:15px;font-weight:800;line-height:1;padding:0}
+  .del:active{background:#ffe2e2;color:var(--red)}
+  .bar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);
+    width:min(536px,calc(100% - 24px));display:flex;gap:8px;z-index:30}
+  .bar button{height:50px;border-radius:15px;border:0;font-family:inherit;font-size:15px;font-weight:800}
+  .bar .prim{flex:1 1 auto;background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(0,168,107,.3)}
+  .bar .ghost{flex:0 0 34%;background:#fff;color:var(--green-d);border:1.5px solid #cfe9dd}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;padding:40px 18px;line-height:1.9}
+  .modal{position:fixed;inset:0;background:rgba(6,20,15,.45);display:none;place-items:center;z-index:50;padding:16px}
+  .modal.on{display:grid}
+  .box{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:430px;max-height:88dvh;overflow-y:auto}
+  .box h2{font-size:16px;margin:0 0 12px}
+  .field{margin-bottom:10px}
+  .field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
+  .field input,.field select{width:100%;height:46px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font-family:inherit;font-size:15px;font-weight:800;color:var(--ink);background:#fff}
+  .btns{display:flex;gap:8px;margin-top:6px}
+  .btns button{flex:1;height:48px;border-radius:13px;border:0;font-family:inherit;font-size:14.5px;font-weight:800}
+  .btns .ok{background:var(--green);color:#fff}
+  .btns .no{background:#eef2f0;color:var(--ink)}
+  .cat{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+  .cat:last-child{border-bottom:0}
+  .cat .n{flex:1 1 auto;font-size:13px;font-weight:800}
+  .cat .v{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--green-d)}
+  .item{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item .d{font-size:12px;font-weight:800;color:var(--muted);width:70px}
+  .item .n{flex:1 1 auto;font-size:12.5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .item .a{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .pill{font-size:10.5px;font-weight:800;background:var(--green-l);color:var(--green-d);border-radius:999px;padding:3px 8px}
+  .big{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:9px;text-align:center}
+  .big .k{font-size:11px;font-weight:800;color:var(--muted)}
+  .big .v{font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+  .prog{height:9px;border-radius:99px;background:#e9efec;overflow:hidden;margin-top:8px}
+  .prog i{display:block;height:100%;background:var(--green)}
+  .prog.over i{background:var(--red)}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#0f1f1a;color:#fff;padding:10px 16px;border-radius:12px;
+    font-weight:800;font-size:13px;z-index:90;max-width:88%;text-align:center;display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="mark">م</span>
+    <h1 id="title">مصاريف المشروع</h1>
+    <span class="sp"></span>
+    <button id="btnBackup">نسخة احتياطية</button>
+  </header>
+  <div class="scroll" id="scroll"></div>
+</div>
+<div class="bar" id="bar"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileJson" accept="application/json,.json" style="display:none">
+
+<script>
+(function(){
+  'use strict';
+  var KEY='mashro3.v1';
+  var CATS=['مواد','مصنعيات','معدات','نقل','أخرى'];
+  var S=load(), view={mode:'home', id:null};
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.projects)return d;}catch(e){}return {projects:[]};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('المساحة مليانة');}}
+  function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(function(){t.style.display='none';},2400);}
+  function money(n){n=Math.round((n||0)*100)/100;return n.toLocaleString('en-US',{maximumFractionDigits:2})+' ج.م';}
+  function today(){var d=new Date();return d.getFullYear()+'-'+((d.getMonth()+1)<10?'0':'')+((d.getMonth()+1))+'-'+(d.getDate()<10?'0':'')+d.getDate();}
+  function fdate(s){if(!s)return '';var p=String(s).split('-');return p.length===3?(+p[2])+'/'+(+p[1])+'/'+p[0]:s;}
+  function totalOf(p){var t=0;(p.items||[]).forEach(function(i){t+=Number(i.amount)||0;});return t;}
+  function byCat(p){var o={};CATS.forEach(function(c){o[c]=0;});(p.items||[]).forEach(function(i){var c=CATS.indexOf(i.cat)>=0?i.cat:'أخرى';o[c]+=Number(i.amount)||0;});return o;}
+
+  function render(){
+    var s=$('scroll'), b=$('bar');
+    if(view.mode==='home')renderHome(s,b); else renderOne(s,b);
+  }
+
+  function renderHome(s,b){
+    $('title').textContent='مصاريف المشروع';
+    var h='';
+    if(!S.projects.length){
+      h='<div class="empty">مفيش مشاريع لسه.<br>دوس «+ مشروع» واكتب اسم المشروع (والميزانية لو حابب).</div>';
+    } else {
+      S.projects.slice().sort(function(a,b2){return (b2.created||0)-(a.created||0);}).forEach(function(p){
+        var t=totalOf(p), bud=Number(p.budget)||0;
+        h+='<div class="card"><div class="row"><div class="grow" data-open="'+p.id+'">'
+          +'<div class="nm">'+esc(p.name)+'</div>'
+          +'<div class="mt">'+((p.items||[]).length)+' مصروف — الإجمالي '+money(t)+(bud?' من '+money(bud):'')+'</div>'
+          +(bud?'<div class="prog'+(t>bud?' over':'')+'"><i style="width:'+Math.min(100,bud?Math.round(t/bud*100):0)+'%"></i></div>':'')
+          +'</div><button class="del" data-del="'+p.id+'">✕</button></div></div>';
+      });
+    }
+    s.innerHTML=h;
+    b.innerHTML='<button class="prim" id="btnNew">+ مشروع</button>';
+    $('btnNew').onclick=newProject;
+    s.querySelectorAll('[data-open]').forEach(function(el){el.onclick=function(){view={mode:'one',id:el.getAttribute('data-open')};render();};});
+    s.querySelectorAll('[data-del]').forEach(function(el){el.onclick=function(e){e.stopPropagation();
+      if(confirm('تحذف المشروع ده وكل مصاريفه؟')){S.projects=S.projects.filter(function(x){return x.id!==el.getAttribute('data-del');});save();render();}};});
+  }
+
+  function find(id){for(var i=0;i<S.projects.length;i++)if(S.projects[i].id===id)return S.projects[i];return null;}
+
+  function renderOne(s,b){
+    var p=find(view.id); if(!p){view={mode:'home'};return render();}
+    $('title').textContent=p.name;
+    var t=totalOf(p), bud=Number(p.budget)||0, cats=byCat(p);
+    var h='<div class="big"><div class="k">إجمالي المصاريف</div><div class="v">'+money(t)+'</div>'
+      +(bud?'<div class="mt">الميزانية '+money(bud)+' — '+(bud-t>=0?'فاضل '+money(bud-t):'زيادة '+money(t-bud))+'</div>'
+        +'<div class="prog'+(t>bud?' over':'')+'"><i style="width:'+Math.min(100,bud?Math.round(t/bud*100):0)+'%"></i></div>':'')
+      +'</div>';
+    h+='<div class="card"><div class="nm" style="font-size:14px;margin-bottom:4px">إجمالي كل بند</div>';
+    CATS.forEach(function(c){h+='<div class="cat"><span class="n">'+c+'</span><span class="v">'+money(cats[c])+'</span></div>';});
+    h+='</div>';
+    h+='<div class="card"><div class="nm" style="font-size:14px;margin-bottom:4px">المصاريف</div>';
+    var items=(p.items||[]).slice().sort(function(a,b2){return String(b2.date||'').localeCompare(String(a.date||''));});
+    if(!items.length)h+='<div class="mt">مفيش مصاريف لسه.</div>';
+    items.forEach(function(x){
+      h+='<div class="item"><span class="d">'+fdate(x.date)+'</span>'
+        +'<span class="pill">'+esc(x.cat||'أخرى')+'</span>'
+        +'<span class="n">'+esc(x.desc||'')+'</span>'
+        +'<span class="a">'+money(Number(x.amount)||0)+'</span>'
+        +'<button class="del" data-delitem="'+x.id+'" style="width:26px;height:26px;font-size:13px">✕</button></div>';
+    });
+    h+='</div>';
+    s.innerHTML=h;
+    b.innerHTML='<button class="prim" id="btnAdd">+ مصروف</button><button class="ghost" id="btnHome">رجوع</button>';
+    $('btnAdd').onclick=function(){addItem(p);};
+    $('btnHome').onclick=function(){view={mode:'home'};render();};
+    s.querySelectorAll('[data-delitem]').forEach(function(el){el.onclick=function(){
+      if(confirm('تحذف المصروف ده؟')){p.items=p.items.filter(function(x){return x.id!==el.getAttribute('data-delitem');});save();render();}};});
+  }
+
+  function openModal(html){$('modalBox').innerHTML=html;$('modal').classList.add('on');}
+  function closeModal(){$('modal').classList.remove('on');}
+
+  function newProject(){
+    openModal('<h2>مشروع جديد</h2>'
+      +'<div class="field"><label>اسم المشروع</label><input id="pName" placeholder="مثال: فيلا المعادي"></div>'
+      +'<div class="field"><label>الميزانية (ج.م) — اختياري</label><input id="pBud" inputmode="decimal" placeholder="0"></div>'
+      +'<div class="btns"><button class="ok" id="pOk">حفظ</button><button class="no" id="pNo">إلغاء</button></div>');
+    $('pNo').onclick=closeModal;
+    $('pOk').onclick=function(){
+      var n=$('pName').value.trim();
+      if(!n){toast('اكتب اسم المشروع');return;}
+      S.projects.push({id:uid(),name:n,budget:Number($('pBud').value)||0,items:[],created:Date.now()});
+      save();closeModal();view={mode:'home'};render();toast('اتضاف');
+    };
+  }
+
+  function addItem(p){
+    var opts=CATS.map(function(c){return '<option>'+c+'</option>';}).join('');
+    openModal('<h2>مصروف جديد — '+esc(p.name)+'</h2>'
+      +'<div class="field"><label>التاريخ</label><input id="iDate" type="date" value="'+today()+'"></div>'
+      +'<div class="field"><label>البند</label><select id="iCat">'+opts+'</select></div>'
+      +'<div class="field"><label>الوصف</label><input id="iDesc" placeholder="مثال: ٥٠ شيكارة أسمنت"></div>'
+      +'<div class="field"><label>المبلغ (ج.م)</label><input id="iAmt" inputmode="decimal" placeholder="0"></div>'
+      +'<div class="btns"><button class="ok" id="iOk">حفظ</button><button class="no" id="iNo">إلغاء</button></div>');
+    $('iNo').onclick=closeModal;
+    $('iOk').onclick=function(){
+      var a=Number($('iAmt').value)||0;
+      if(!a){toast('اكتب المبلغ');return;}
+      p.items=p.items||[];
+      p.items.push({id:uid(),date:$('iDate').value||today(),cat:$('iCat').value,desc:$('iDesc').value.trim(),amount:a});
+      save();closeModal();render();toast('اتسجل');
+    };
+  }
+
+  $('btnBackup').onclick=function(){
+    openModal('<h2>النسخة الاحتياطية</h2>'
+      +'<p class="mt" style="margin-top:0">النسخة فيها كل المشاريع ومصاريفها.</p>'
+      +'<div class="btns"><button class="ok" id="bExp">تصدير</button><button class="ok" id="bImp" style="background:#0f6b8a">استيراد</button></div>'
+      +'<div class="btns"><button class="no" id="bClose">إغلاق</button></div>');
+    $('bClose').onclick=closeModal;
+    $('bExp').onclick=function(){closeModal();doExport();};
+    $('bImp').onclick=function(){closeModal();$('fileJson').value='';$('fileJson').click();};
+  };
+
+  function doExport(){
+    var json=JSON.stringify(S);
+    var name='mashro3-backup-'+today()+'.json';
+    try{
+      var blob=new Blob([json],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');
+      a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      toast('النسخة اتحفظت: '+name);
+    }catch(e){toast('مش قادر أحفظ النسخة');}
+  }
+
+  $('fileJson').onchange=function(){
+    var f=this.files&&this.files[0]; if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      var raw=String(r.result||'').trim();
+      if(!raw){toast('الملف فاضي');return;}
+      var d;
+      try{d=JSON.parse(raw);}catch(e){toast('الملف مش نسخة صحيحة');return;}
+      if(!d||!d.projects){toast('الملف مش نسخة من التطبيق');return;}
+      if(!confirm('استيراد '+d.projects.length+' مشروع؟ هيتضافوا للموجود.'))return;
+      d.projects.forEach(function(np){
+        var ex=null;S.projects.forEach(function(x){if(x.name.trim()===String(np.name||'').trim())ex=x;});
+        if(ex){ex.items=(ex.items||[]).concat(np.items||[]);if(np.budget)ex.budget=np.budget;}
+        else S.projects.push(np);
+      });
+      save();view={mode:'home'};render();toast('تم الاستيراد');
+    };
+    r.readAsText(f);
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
